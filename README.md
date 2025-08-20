@@ -34,3 +34,67 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## API Endpoints
+
+### Clients
+
+- **POST /api/clients**
+
+  - Create a new client.
+  - Request body (JSON):
+    ```json
+    {
+      "name": "John Doe",
+      "company": "Acme Corp",
+      "contact": "1234567890",
+      "email": "john@example.com"
+    }
+    ```
+  - Responses:
+    - 201: Created client object
+    - 400: Invalid input
+    - 409: Client already exists
+
+- **GET /api/clients?email=...**
+
+  - Fetch a client by email.
+  - Response: Client object or 404 if not found
+
+- **GET /api/clients**
+  - Fetch all clients.
+  - Response: Array of client objects
+
+### Quotes
+
+- **POST /api/quotes**
+
+  - Create a new quote.
+  - Request body (JSON):
+    ```json
+    {
+      "clientId": "<clientId>",
+      "breakdown": {
+        /* cost breakdown object */
+      },
+      "total": 1234.56,
+      "profit": 100.0
+    }
+    ```
+  - Responses:
+    - 201: Created quote object
+    - 400: Invalid input or invalid clientId
+
+- **GET /api/quotes?clientId=...**
+
+  - Fetch all quotes for a client.
+  - Response: Array of quote objects
+
+- **GET /api/quotes**
+  - Fetch all quotes.
+  - Response: Array of quote objects
+
+---
+
+- All endpoints return JSON.
+- Errors include an `error` field and may include `details`.
